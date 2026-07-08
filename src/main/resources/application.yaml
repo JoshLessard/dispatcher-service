@@ -6,6 +6,7 @@ spring:
     name: dispatcher-service
   cloud:
     config:
+      enabled: false
       uri: http://localhost:8888
       request-connect-timeout: 5000
       request-read-timeout: 5000
@@ -25,7 +26,7 @@ spring:
         packlabel-out-0:
           destination: order-dispatched
   config:
-    import: "optional:configserver:"
+    import: ""
   lifecycle:
     timeout-per-shutdown-phase: 15s
   rabbitmq:
